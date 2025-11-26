@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Cyber Threat Detection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'mono': ['"Fira Code"', 'monospace'],
+            'terminal': ['"Courier New"', 'monospace']
+          },
+          colors: {
+            'matrix': '#20C20E',
+            'hacker': '#0AFF0A',
+            'dark-terminal': '#0D0208',
+            'terminal': '#003B00',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0D0208;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(10, 255, 10, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(10, 255, 10, 0.05) 0%, transparent 20%);
+    }
+    .glow-text {
+      text-shadow: 0 0 5px #20C20E;
+    }
+    .terminal-box {
+      border: 1px solid #20C20E;
+      box-shadow: 0 0 10px rgba(32, 194, 14, 0.5);
+    }
+    .scanline {
+      position: relative;
+      overflow: hidden;
+    }
+    .scanline::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(10, 255, 10, 0.1) 50%,
+        transparent 100%
+      );
+      animation: scan 8s linear infinite;
+    }
+    @keyframes scan {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    .blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      from, to { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .typewriter {
+      overflow: hidden;
+      border-right: .15em solid #20C20E;
+      white-space: nowrap;
+      animation: 
+        typing 3.5s steps(40, end),
+        blink-caret .75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #20C20E; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-matrix font-mono">
+
+  <!-- Header -->
+  <header class="bg-dark-terminal border-b border-matrix sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-shield-alt text-hacker"></i>
+        <h1 class="text-xl font-bold text-hacker glow-text">root@threat-detection:~#</h1>
+      </div>
+      <nav class="space-x-6">
+        <a href="/" class="text-hacker hover:text-white hover:underline">~/home</a>
+        <span class="text-matrix">|</span>
+        <span class="text-matrix">
+          <span id="time"></span>
+          <span class="blink">_</span>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-12 px-4 scanline">
+    <div class="max-w-3xl mx-auto">
+      <div class="terminal-box bg-dark-terminal p-6 mb-6 rounded">
+        <h2 class="text-3xl font-bold mb-4 text-hacker glow-text typewriter">AI-Enhanced Cybersecurity Monitoring</h2>
+        <p class="text-matrix mb-6">
+          >_ Detecting network anomalies and system threats in real-time using neural networks...
+        </p>
+      </div>
+      
+      <div class="flex flex-col md:flex-row justify-center gap-4 mt-8">
+        <form action="/analyze_network" method="POST">
+          <button class="px-6 py-3 bg-terminal hover:bg-matrix text-hacker border border-matrix rounded font-semibold flex items-center gap-2">
+            <i class="fas fa-network-wired"></i> scan_network.sh
+          </button>
+        </form>
+        <form action="/analyze_logs" method="POST">
+          <button class="px-6 py-3 bg-terminal hover:bg-matrix text-hacker border border-matrix rounded font-semibold flex items-center gap-2">
+            <i class="fas fa-file-alt"></i> analyze_logs.py
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section class="max-w-5xl mx-auto px-4 mb-12">
+    {% if anomalies %}
+    <div class="terminal-box bg-dark-terminal rounded p-6 mb-6 scanline">
+      <div class="flex items-center text-hacker mb-3">
+        <i class="fas fa-exclamation-triangle mr-2"></i>
+        <h3 class="text-xl font-semibold glow-text">> detected_anomalies.log</h3>
+      </div>
+      <div class="overflow-auto text-matrix text-sm max-h-[500px] p-4 bg-black rounded-md font-terminal">
+        <pre>{{ anomalies | safe }}</pre>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if threats %}
+    <div class="terminal-box bg-dark-terminal rounded p-6 scanline">
+      <div class="flex items-center text-red-400 mb-3">
+        <i class="fas fa-skull-crossbones mr-2"></i>
+        <h3 class="text-xl font-semibold glow-text">> critical_threats.log</h3>
+      </div>
+      <div class="overflow-auto text-red-400 text-sm max-h-[500px] p-4 bg-black rounded-md font-terminal">
+        <pre>{{ threats | safe }}</pre>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark-terminal border-t border-matrix mt-auto py-4 scanline">
+    <div class="max-w-6xl mx-auto px-4 text-center text-matrix text-xs">
+      <div class="mb-2">
+        <span class="text-hacker">root@threat-detection</span>:<span class="text-blue-400">~</span><span class="text-white">#</span> 
+        <span class="typing-text">whoami</span><span class="blink">_</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update time in header
+    function updateTime() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+      document.getElementById('time').textContent = timeStr;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // Terminal typing effect for footer
+    const commands = ['whoami', 'ls -la', 'cat about.txt', 'uname -a'];
+    let currentCommand = 0;
+    const typingElement = document.querySelector('.typing-text');
+    
+    function typeNextCommand() {
+      const command = commands[currentCommand % commands.length];
+      typingElement.textContent = '';
+      let i = 0;
+      const typing = setInterval(() => {
+        if (i < command.length) {
+          typingElement.textContent += command.charAt(i);
+          i++;
+        } else {
+          clearInterval(typing);
+          setTimeout(() => {
+            deleteCommand();
+          }, 2000);
+        }
+      }, 100);
+      currentCommand++;
+    }
+    
+    function deleteCommand() {
+      const text = typingElement.textContent;
+      if (text.length > 0) {
+        typingElement.textContent = text.substring(0, text.length - 1);
+        setTimeout(deleteCommand, 50);
+      } else {
+        setTimeout(typeNextCommand, 500);
+      }
+    }
+    
+    typeNextCommand();
+  </script>
+</body>
+</html>

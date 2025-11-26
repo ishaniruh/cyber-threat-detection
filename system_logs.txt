@@ -1,0 +1,101 @@
+User admin logged in successfully
+Failed login attempt from IP 192.168.0.10
+Suspicious activity detected from IP 10.0.0.1
+File /etc/passwd accessed
+Cron job executed: backup.sh
+Firewall rules updated by root
+Multiple failed SSH attempts from 203.0.113.45
+Disk usage exceeded 90% on /dev/sda1
+User guest logged out
+Unusual traffic from 10.0.0.9
+User root granted sudo access
+Application X restarted by service manager
+User test created with UID 1002
+Malware signature matched in file /tmp/test
+IP 192.168.0.23 attempted restricted access
+Admin logged in from external IP 45.33.32.1
+Security scan completed successfully
+Brute-force attempt detected
+Nmap scan detected from 198.51.100.9
+Login succeeded for user sysadmin
+Firewall log cleared by user
+Ping flood detected from IP 172.16.0.8
+CPU usage above threshold on core 0
+Unauthorized access to /etc/shadow
+Login attempt failed: wrong password
+System time changed by root
+Package manager updated system
+Antivirus definitions updated
+Root login from unknown device
+High memory usage on process 1234
+User added to sudoers file
+Audit log tampered
+Strange port activity on 4444
+Repeated logins from 192.168.1.100
+New device connected to USB
+Unusual outbound traffic
+SSH key changed for user dev
+Root shell opened at 02:00 AM
+Admin logged in from VPN
+Executable run from /tmp directory
+Firewall disabled by user
+User created: hacker
+Binary file modified in /usr/bin
+Scheduled task deleted by user
+Syslog service restarted
+Host scanned on ports 20–80
+Root access requested by script
+VPN login from foreign IP
+Antivirus service stopped
+Cron job modified to execute custom.sh
+New user 'pentest' created
+Kernel module loaded: suspicious.ko
+Directory /var/log cleared
+IPTables flushed by root
+Remote desktop enabled without auth
+Nmap scan detected again from IP 10.10.10.10
+Hidden file created in /var/tmp
+Suspicious binary downloaded via curl
+Unauthorized sudo attempt by user guest
+File integrity check failed
+Executable with SUID bit found
+Shell spawned by cron job
+Process listening on high port 65535
+Access log deleted unexpectedly
+Too many open files in user session
+Unrecognized program running in memory
+Password policy changed
+FTP login enabled without TLS
+Firewall rules bypassed via script
+Root user tried changing kernel params
+Base64 encoded payload found in logs
+URL encoded shell command found
+Python script running reverse shell
+Login failure threshold exceeded
+Blocked IP now whitelisted
+Database accessed at midnight
+LDAP brute-force pattern detected
+Exploit tool found in downloads
+SSH password changed without notice
+Sensitive env variables exposed in logs
+Sudden drop in active sessions
+Rogue DHCP server reply logged
+Account locked after repeated failures
+Backdoor created on port 1337
+Unexpected reboot initiated
+Rsync access granted to unknown IP
+Netcat session detected
+Unauthorized user added to group 'wheel'
+Local privilege escalation attempt
+Firmware update started silently
+Suspicious wget activity
+Zombie process count exceeded 10
+Remote file system mounted from unknown server
+UFW disabled on interface eth0
+Reverse shell attempt blocked
+Executable compressed with UPX
+Port knocking pattern detected
+ICMP tunnel established to external host
+Kernel panic logged from module
+Multiple accounts locked out simultaneously
+Rogue ARP packet detected on LAN
